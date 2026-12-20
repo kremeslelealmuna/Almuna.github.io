@@ -1,6 +1,6 @@
 (() => {
   // Ganti nomor ini dengan nomor WhatsApp kedai (format 62..., tanpa + atau spasi).
-  const WHATSAPP_NUMBER = '628XXXXXXXXXX';
+  const WHATSAPP_NUMBER = '628132150063';
   const root = document.getElementById('menuCatalog');
   const filters = document.getElementById('categoryFilters');
   const search = document.getElementById('menuSearch');
