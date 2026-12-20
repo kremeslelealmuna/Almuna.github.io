@@ -26,12 +26,17 @@
       const items = cat.items.filter(item => (cat.category + ' ' + item[0]).toLocaleLowerCase('id').includes(q));
       if (!items.length) return null;
       const section = document.createElement('section'); section.className = 'menu-category';
-      const heading = document.createElement('div'); heading.className = 'category-title';
+      const heading = document.createElement('button'); heading.className = 'category-title category-toggle'; heading.type = 'button'; heading.setAttribute('aria-expanded', 'false');
       const image = document.createElement('img'); image.src = logo; image.alt = 'Logo Al Muna';
       const text = document.createElement('div'); const title = document.createElement('h3'); title.textContent = cat.category; text.appendChild(title);
       if (cat.subtitle){ const sub = document.createElement('p'); sub.textContent = cat.subtitle; text.appendChild(sub); }
       heading.append(image,text); section.appendChild(heading);
-      const list = document.createElement('div'); list.className = 'menu-items';
+      const list = document.createElement('div'); list.className = 'menu-items'; list.id = `menu-list-${index}`; list.hidden = true; heading.setAttribute('aria-controls', list.id);
+      heading.addEventListener('click', () => {
+        const isOpen = heading.getAttribute('aria-expanded') === 'true';
+        heading.setAttribute('aria-expanded', String(!isOpen));
+        list.hidden = isOpen;
+      });
       items.forEach(([name,price]) => {
         const item = document.createElement('article'); item.className = 'menu-item';
         const mark = document.createElement('span'); mark.className = 'item-mark'; const mini = document.createElement('img'); mini.src = logo; mini.alt = ''; mark.appendChild(mini);
