@@ -1,0 +1,57 @@
+(() => {
+  // Ganti nomor ini dengan nomor WhatsApp kedai (format 62..., tanpa + atau spasi).
+  const WHATSAPP_NUMBER = '628XXXXXXXXXX';
+  const root = document.getElementById('menuCatalog');
+  const filters = document.getElementById('categoryFilters');
+  const search = document.getElementById('menuSearch');
+  const menu = window.AL_MUNA_MENU || [];
+  let activeCategory = 'Semua';
+  const logo = 'images/branding/logo-al-muna.png';
+  const formatPrice = value => typeof value === 'number' ? 'Rp ' + value.toLocaleString('id-ID') + '.000' : value;
+  const waHref = item => {
+    const msg = `Halo Kedai Aceh Al Muna, saya ingin memesan/bertanya tentang ${item}.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
+  function renderFilters(){
+    filters.innerHTML = '';
+    ['Semua', ...menu.map(c => c.category)].forEach(name => {
+      const btn = document.createElement('button'); btn.className = 'filter-btn' + (activeCategory === name ? ' active' : '');
+      btn.type = 'button'; btn.textContent = name; btn.addEventListener('click', () => { activeCategory = name; renderFilters(); renderMenu(); }); filters.appendChild(btn);
+    });
+  }
+  function renderMenu(){
+    const q = search.value.trim().toLocaleLowerCase('id');
+    const sections = menu.map((cat, index) => {
+      if (activeCategory !== 'Semua' && activeCategory !== cat.category) return null;
+      const items = cat.items.filter(item => (cat.category + ' ' + item[0]).toLocaleLowerCase('id').includes(q));
+      if (!items.length) return null;
+      const section = document.createElement('section'); section.className = 'menu-category';
+      const heading = document.createElement('div'); heading.className = 'category-title';
+      const image = document.createElement('img'); image.src = logo; image.alt = 'Logo Al Muna';
+      const text = document.createElement('div'); const title = document.createElement('h3'); title.textContent = cat.category; text.appendChild(title);
+      if (cat.subtitle){ const sub = document.createElement('p'); sub.textContent = cat.subtitle; text.appendChild(sub); }
+      heading.append(image,text); section.appendChild(heading);
+      const list = document.createElement('div'); list.className = 'menu-items';
+      items.forEach(([name,price]) => {
+        const item = document.createElement('article'); item.className = 'menu-item';
+        const mark = document.createElement('span'); mark.className = 'item-mark'; const mini = document.createElement('img'); mini.src = logo; mini.alt = ''; mark.appendChild(mini);
+        const info = document.createElement('div'); info.className = 'item-info'; const n = document.createElement('span'); n.className = 'item-name'; n.textContent = name; info.appendChild(n);
+        const p = document.createElement('span'); p.className = 'item-price'; p.textContent = formatPrice(price); 
+        const order = document.createElement('a'); order.className = 'item-order'; order.textContent = 'Pesan ↗'; order.href = waHref(name); order.target = '_blank'; order.rel = 'noopener';
+        const priceWrap = document.createElement('div'); priceWrap.append(p,order); item.append(mark,info,priceWrap); list.appendChild(item);
+      });
+      section.appendChild(list); return section;
+    }).filter(Boolean);
+    root.replaceChildren(...sections);
+    if (!sections.length){ const empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = 'Menu tidak ditemukan. Coba kata kunci lain.'; root.appendChild(empty); }
+  }
+  renderFilters(); renderMenu(); search.addEventListener('input', renderMenu);
+  document.querySelectorAll('.wa-link').forEach(link => {
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Kedai Aceh Al Muna, saya ingin bertanya tentang menu.')}`;
+    link.target = '_blank'; link.rel = 'noopener';
+  });
+  const toggle = document.querySelector('.nav-toggle'), nav = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
