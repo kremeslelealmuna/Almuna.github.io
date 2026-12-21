@@ -52,3 +52,45 @@
   .footer-bottom{flex-direction:column;justify-content:center;text-align:center;padding:14px 0;gap:6px;font-size:7px;}
 }
 @media(max-width:390px){.category-title .category-photo{width:94px;height:84px}.category-title{gap:7px}.category-title h3{font-size:17px;}}
+
+
+.testimoni-section {
+  padding: 65px 20px;
+  background: #111;
+  text-align: center;
+}
+
+.testimoni-heading span {
+  color: #c9a45c;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.testimoni-heading h2 {
+  color: #f4e5c2;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.testimoni-heading p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.testimoni-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 25px 5px;
+  scroll-snap-type: x mandatory;
+}
+
+.testimoni-list img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #a8894d;
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
