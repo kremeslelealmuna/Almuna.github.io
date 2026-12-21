@@ -3,11 +3,11 @@ window.AL_MUNA_MENU = [
  {category:'Mie Aceh',subtitle:'Goreng / Tumis / Nyemek / Rebus',items:[
   ['Mie Aceh Biasa',20],['Mie Aceh Bakso',30],['Mie Aceh Burung',35],['Mie Aceh Special',40],['Mie Aceh Sea Food',35],['Mie Aceh Daging',30],['Mie Aceh Extra Daging',35],['Mie Aceh Udang',30],['Mie Aceh Extra Udang',35],['Mie Aceh Cumi',30],['Mie Aceh Extra Cumi',35],['Mie Aceh Ayam',30],['Mie Aceh Telor (Campur/Ceplok/Dadar)',25]
  ]},
- {category:'Mie Aceh Konglo Istimewa',subtitle:'Varian terbaru · Harga menyesuaikan timbangan',items:[
-  ['Mie Ungkoet Suree',28],['Mie Aceh Kepiting Telor','HMT'],['Mie Aceh Kepiting Jumbo','HMT'],['Mie Aceh Kepiting Biasa','HMT'],['Mie Aceh Lobster Air Tawar','HMT'],['Mie Aceh Lobster Air Asin','HMT'],['Mie Aceh Galah','HMT'],['Mie Aceh Windu','HMT'],['Mie Aceh Alaska King Crab','HMT']
+ {category:'Mie Aceh Konglo Istimewa',subtitle:'Varian terbaru · Tanya kedai untuk informasi harga',items:[
+  ['Mie Ungkoet Suree',28],['Mie Aceh Kepiting Telor','HMT'],['Mie Aceh Kepiting Jumbo','-'],['Mie Aceh Kepiting Biasa','-'],['Mie Aceh Lobster Air Tawar','-'],['Mie Aceh Lobster Air Asin','-'],['Mie Aceh Galah','HMT'],['Mie Aceh Windu','-'],['Mie Aceh Alaska King Crab','-']
  ]},
  {category:'Extra Tambah Acar',items:[['Tambah Acar',5],['Nasi Putih',5],['Telor Dadar/Ceplok',5],['Emping Aceh',5]]},
- {category:'Nasi Goreng Bumbu Aceh',subtitle:'Kampung',items:[
+ {category:'Nasi Goreng Bumbu Aceh',items:[
   ['Nasi Goreng Special (Daging, Cumi, Udang + Telor Ceplok/Dadar)',40],['Nasi Goreng Daging + Telor Ceplok/Dadar',30],['Nasi Goreng Extra Daging + Telor Ceplok/Dadar',35],['Nasi Goreng Udang + Telor Ceplok/Dadar',30],['Nasi Goreng Extra Udang + Telor Ceplok/Dadar',35],['Nasi Goreng Cumi + Telor Ceplok/Dadar',30],['Nasi Goreng Extra Cumi + Telor Ceplok/Dadar',35],['Nasi Goreng Seafood + Telor Ceplok/Dadar',35],['Nasi Goreng Ayam + Telor Ceplok/Dadar',30]
  ]},
  {category:'Nasi Goreng',subtitle:'Varian terbaru',items:[
