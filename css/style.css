@@ -15,3 +15,40 @@
 .category-toggle:after{content:'▾';margin-left:auto;flex:none;color:var(--gold-light);font:22px/1 Arial,sans-serif;transition:transform .22s ease;}
 .category-toggle[aria-expanded='true']:after{transform:rotate(180deg);}
 .menu-items[hidden]{display:none!important;}
+
+
+/* Foto kategori: PNG transparan menyatu dengan kartu, tanpa bingkai kotak. */
+.category-title{display:flex;align-items:center;gap:14px;min-height:128px;padding:0 0 17px;}
+.category-title .category-logo{width:48px;height:48px;object-fit:contain;flex:none;}
+.category-heading-copy{min-width:0;flex:1;}
+.category-title .category-photo{width:174px;height:126px;object-fit:contain;object-position:center;flex:none;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 9px 12px rgba(0,0,0,.55));}
+.category-title .category-photo--stock{mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.88) 68%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.88) 68%,transparent 100%);}
+.category-title h3{line-height:1.18;}
+.category-title p{font-size:11px;line-height:1.5;}
+.category-title:after{align-self:center;}
+.category-toggle[aria-expanded='true'] .category-photo{filter:brightness(.9) drop-shadow(0 7px 10px rgba(0,0,0,.5));}
+.site-footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#151510,#0c0c0a);}
+.footer-main{display:grid;grid-template-columns:1.7fr 1fr 1.2fr;gap:42px;padding:42px 0 34px;}
+.footer-brand img{width:58px;height:58px;object-fit:contain;float:left;margin:0 14px 8px 0;}
+.footer-brand b{display:block;font:19px var(--serif);letter-spacing:1.4px;color:var(--gold-light);padding-top:5px;}
+.footer-brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:1.6px;margin-top:4px;}
+.footer-brand p{clear:both;max-width:330px;color:#aaa391;font-size:11px;line-height:1.8;margin:17px 0 0;}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+.footer-column>b{font-size:10px;letter-spacing:1.7px;color:var(--gold-light);margin:4px 0 5px;}
+.footer-column a,.footer-column span{font-size:10px;color:#b9b19f;}
+.footer-column a:hover{color:var(--gold-light);}
+.footer-column span{line-height:1.7;max-width:230px;}
+.footer-bottom{min-height:54px;border-top:1px solid rgba(214,182,107,.14);display:flex;align-items:center;justify-content:space-between;gap:15px;color:#8f8879;font-size:8px;letter-spacing:1.25px;}
+.floating-wa{transition:opacity .2s ease,visibility .2s ease,transform .2s ease;}
+.floating-wa.is-hidden-near-footer{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);}
+@media(max-width:680px){
+  .category-title{min-height:104px;gap:9px;}
+  .category-title .category-logo{width:38px;height:38px;}
+  .category-title .category-photo{width:116px;height:96px;}
+  .category-title h3{font-size:19px;}
+  .category-title p{font-size:9px;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:28px 18px;padding:32px 0 25px;}
+  .footer-brand{grid-column:1/-1;}
+  .footer-bottom{flex-direction:column;justify-content:center;text-align:center;padding:14px 0;gap:6px;font-size:7px;}
+}
+@media(max-width:390px){.category-title .category-photo{width:94px;height:84px}.category-title{gap:7px}.category-title h3{font-size:17px;}}
