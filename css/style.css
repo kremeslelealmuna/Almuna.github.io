@@ -94,3 +94,23 @@
   flex: 0 0 auto;
   scroll-snap-align: center;
 }
+
+/* ===== Al Muna: scroll reveal, depth and living wok fire ===== */
+.reveal-on-scroll{opacity:0;transform:perspective(900px) translate3d(0,34px,0) rotateX(3deg) scale(.975);filter:blur(2px);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.75,.2,1),filter .75s ease;will-change:opacity,transform;}
+.reveal-on-scroll.is-revealed{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0);}
+.menu-category.reveal-on-scroll{transition-duration:.7s;}
+.hero-emblem .emblem-ring{animation:emblem-breathe 5s ease-in-out infinite;}
+@keyframes emblem-breathe{0%,100%{box-shadow:0 0 45px rgba(216,185,104,.08),inset 0 0 35px rgba(216,185,104,.05)}50%{box-shadow:0 0 85px rgba(216,185,104,.2),inset 0 0 55px rgba(216,185,104,.12)}}
+/* Api hangat yang berdenyut halus di bawah ilustrasi kuali. */
+.about-art{position:relative;isolation:isolate;}
+.about-art:before{content:"";position:absolute;z-index:-1;left:15%;right:15%;bottom:8%;height:34%;background:radial-gradient(ellipse at 50% 75%,rgba(255,183,64,.38),rgba(236,91,17,.17) 38%,transparent 72%);filter:blur(18px);opacity:.7;animation:wok-glow 2.2s ease-in-out infinite alternate;pointer-events:none;}
+.about-art:after{content:"";position:absolute;z-index:0;left:25%;right:25%;bottom:10%;height:30%;background:radial-gradient(ellipse at 50% 90%,rgba(255,218,125,.75),transparent 27%),radial-gradient(ellipse at 35% 85%,rgba(255,111,26,.55),transparent 32%),radial-gradient(ellipse at 65% 85%,rgba(255,153,38,.5),transparent 30%);filter:blur(9px);opacity:.5;transform-origin:50% 100%;animation:wok-flame 1.15s ease-in-out infinite alternate;mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity;}
+.about-art img{position:relative;z-index:1;animation:wok-hover 6s ease-in-out infinite;}
+@keyframes wok-glow{from{opacity:.42;transform:scale(.9)}to{opacity:.9;transform:scale(1.08)}}
+@keyframes wok-flame{0%{transform:scaleX(.88) scaleY(.82) skewX(-3deg);opacity:.34}35%{transform:scaleX(1.04) scaleY(1.08) skewX(2deg);opacity:.62}70%{transform:scaleX(.94) scaleY(.9) skewX(-2deg);opacity:.43}100%{transform:scaleX(1.08) scaleY(1.12) skewX(3deg);opacity:.68}}
+@keyframes wok-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.gold-button,.outline-button,.visit-card,.testimoni-list img,.menu-category{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;}
+.gold-button:hover,.outline-button:hover{transform:translateY(-3px);}
+.visit-card:hover{transform:translateY(-5px);border-color:rgba(216,185,104,.55);box-shadow:0 15px 35px rgba(0,0,0,.22);}
+.testimoni-list img:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 14px 28px #0008;}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll,.hero-emblem .emblem-ring,.about-art:before,.about-art:after,.about-art img{animation:none!important;transition:none!important;}.reveal-on-scroll{opacity:1;transform:none;filter:none;}}
