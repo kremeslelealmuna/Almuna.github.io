@@ -28,6 +28,34 @@
     const msg = `Halo Kedai Aceh Al Muna, saya ingin memesan/bertanya tentang ${item}.`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
+  // Efek elemen timbul ketika masuk ke area layar. Aman untuk kategori yang dirender ulang.
+  function setupScrollReveal(elements){
+    const items = Array.from(elements || []);
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+    if (!window.__alMunaRevealObserver) {
+      window.__alMunaRevealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          // Jalankan ulang setiap kali elemen masuk/keluar viewport,
+          // baik saat scroll turun maupun saat scroll naik.
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+          } else {
+            entry.target.classList.remove('is-revealed');
+          }
+        });
+      }, {threshold: 0.12, rootMargin: '0px 0px -35px 0px'});
+    }
+    items.forEach((el, i) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.transitionDelay = `${Math.min(i % 4, 3) * 75}ms`;
+      window.__alMunaRevealObserver.observe(el);
+    });
+  }
+
   function renderFilters(){
     filters.innerHTML = '';
     ['Semua', ...menu.map(c => c.category)].forEach(name => {
@@ -76,6 +104,7 @@
       section.appendChild(list); return section;
     }).filter(Boolean);
     root.replaceChildren(...sections);
+    setupScrollReveal(root.querySelectorAll('.menu-category'));
     if (!sections.length){ const empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = 'Menu tidak ditemukan. Coba kata kunci lain.'; root.appendChild(empty); }
   }
   renderFilters(); renderMenu(); search.addEventListener('input', renderMenu);
@@ -98,4 +127,9 @@
     }, { threshold: 0.02 });
     footerObserver.observe(footer);
   }
+
+  // Bagian utama dan kartu testimoni ikut muncul dengan efek kedalaman saat digulir.
+  setupScrollReveal(document.querySelectorAll(
+    '.intro-inner, .section-heading, .menu-tools, .about-art, .about-copy, .visit-card, .testimoni-heading, .testimoni-list img, .footer-main'
+  ));
 })();
