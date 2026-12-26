@@ -169,4 +169,126 @@
   height: 12px;
   background: #17160f;
   border-right: 1px solid rgba(216,185,104,.9);
-  border-bottom: 1px solid
+  
+var(--line);
+}
+
+/* ================================
+   ANIMASI MASKOT KEPITING AL MUNA
+================================ */
+
+.al-muna-mascot {
+  position: fixed;
+  left: 10px;
+  bottom: 12px;
+  width: 142px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  animation: almuna-mascot-enter 0.8s ease-out both;
+}
+
+.mascot-character {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: mascot-bounce 2s ease-in-out infinite;
+}
+
+.mascot-bubble {
+  background: #fffaf0;
+  color: #29251c;
+  border: 1px solid #d8b968;
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,.2);
+  animation: mascot-bubble-pop 0.7s ease-out both;
+}
+
+.al-muna-mascot img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.al-muna-mascot.is-leaving {
+  animation: almuna-mascot-walk-away 2.65s linear forwards;
+}
+
+.al-muna-mascot.is-leaving .mascot-bubble {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+@keyframes almuna-mascot-enter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascot-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes mascot-bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes almuna-mascot-walk-away {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-220px);
+  }
+}
+
+@media (max-width: 600px) {
+  .al-muna-mascot {
+    width: 115px;
+    left: 5px;
+    bottom: 8px;
+  }
+
+  .mascot-bubble {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-muna-mascot,
+  .mascot-character,
+  .mascot-bubble {
+    animation: none;
+  }
+
+  .al-muna-mascot {
+    opacity: 1;
+    transform: none;
+  }
+}
+
