@@ -255,6 +255,7 @@ var(--line);
   }
 }
 
+
 @keyframes almuna-mascot-walk-away {
   0% {
     opacity: 1;
@@ -262,9 +263,10 @@ var(--line);
   }
   100% {
     opacity: 0;
-    transform: translateX(-220px);
+    transform: translateX(calc(100vw + 200px));
   }
 }
+
 
 @media (max-width: 600px) {
   .al-muna-mascot {
