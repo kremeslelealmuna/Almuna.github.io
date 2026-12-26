@@ -140,6 +140,49 @@
     <div class="container footer-bottom"><span>© <span id="year"></span> KEDAI ACEH AL-MUNA. ALL RIGHTS RESERVED.</span><span>AUTHENTIC TASTE. TIMELESS TRADITION.</span></div>
   </footer>
   <a class="floating-wa wa-link" href="#" aria-label="Pesan melalui WhatsApp">WhatsApp ↗</a>
+
+  <!-- Maskot Kepiting Koki Al Muna -->
+  <div class="al-muna-mascot" id="alMunaMascot" aria-live="polite">
+    <div class="mascot-bubble" id="mascotBubble">
+      <span class="mascot-greeting">Halo! 👋</span>
+      Selamat datang di <strong>Kedai Aceh Al Muna!</strong>
+    </div>
+    <img
+      src="images/branding/kepiting-koki.png"
+      alt="Maskot kepiting koki Kedai Aceh Al Muna"
+      class="mascot-character"
+      width="160"
+      height="160"
+    >
+  </div>
+
+  <script>
+    (() => {
+      const mascot = document.getElementById('alMunaMascot');
+      if (!mascot) return;
+
+      let hasLeft = false;
+
+      const leaveOnScroll = () => {
+        if (hasLeft || window.scrollY < 35) return;
+        hasLeft = true;
+        mascot.classList.add('is-leaving');
+        window.removeEventListener('scroll', leaveOnScroll);
+
+        window.setTimeout(() => {
+          mascot.remove();
+        }, 3000);
+      };
+
+      window.addEventListener('scroll', leaveOnScroll, { passive: true });
+
+      // Jika browser memulihkan halaman pada posisi scroll sebelumnya.
+      if (window.scrollY >= 35) {
+        leaveOnScroll();
+      }
+    })();
+  </script>
+
   <script src="js/menu.js"></script><script src="js/main.js"></script>
 </body>
 </html>
